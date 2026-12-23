@@ -1,0 +1,187 @@
+/*
+ * Hotel Berlín — estilos propios.
+ * Idea: "el centro, a pie". Señalética urbana: azul noche, amarillo de cartel y una línea de recorrido.
+ */
+:root {
+  --noche: #14213d;      /* textos y fondos oscuros */
+  --papel: #f6f7f9;      /* fondo general, gris muy claro y frío */
+  --cartel: #f2b705;     /* amarillo de señalética: acciones y la línea */
+  --ladrillo: #b5452e;   /* segundo color de la línea (río) */
+  --pizarra: #56607a;    /* textos secundarios */
+  --linea: #d9dde6;      /* bordes */
+  --blanco: #ffffff;
+  --foco: #f2b705;
+  --letra: "Familjen Grotesk", system-ui, sans-serif;
+  --ancho: 72rem;
+}
+
+body { font-family: var(--letra); color: var(--noche); background: var(--papel); font-size: 1.0625rem; line-height: 1.55; }
+h1, h2, h3 { line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 .6em; }
+h1 { font-size: clamp(2.2rem, 4.6vw, 3.7rem); font-weight: 700; max-width: 17ch; }
+h2 { font-size: clamp(1.7rem, 3.2vw, 2.6rem); font-weight: 700; }
+h3 { font-size: 1.35rem; font-weight: 600; }
+p { margin: 0 0 1em; max-width: 62ch; }
+
+/* Cabecera */
+.cabecera {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .8rem clamp(1rem, 4vw, 2.5rem);
+  background: rgba(246, 247, 249, .94); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--linea);
+}
+.marca { display: flex; align-items: center; gap: .6rem; text-decoration: none; font-weight: 700; font-size: 1.15rem; }
+.marca-b {
+  display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%;
+  background: var(--noche); color: var(--cartel); font-weight: 700;
+}
+.menu { display: flex; align-items: center; gap: 1.6rem; }
+.menu a { text-decoration: none; font-weight: 500; }
+.menu a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.menu .menu-accion { background: var(--noche); color: var(--blanco); padding: .55rem 1rem; border-radius: 999px; }
+.menu .menu-accion:hover { text-decoration: none; background: #22325a; }
+.menu-boton { display: none; }
+
+/* Botones */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: .85rem 1.3rem; border-radius: 999px; border: 2px solid transparent;
+  font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.boton-principal { background: var(--cartel); color: var(--noche); }
+.boton-principal:hover { background: #ffc81f; }
+.boton-wa { border-color: var(--noche); }
+.boton-wa:hover { background: var(--noche); color: var(--blanco); }
+.boton-claro { border-color: currentColor; }
+
+/* Portada */
+.portada {
+  max-width: var(--ancho); margin: 0 auto;
+  display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(2rem, 5vw, 4rem); align-items: center;
+  padding: clamp(2.5rem, 6vw, 5rem) clamp(1rem, 4vw, 2.5rem) 3rem;
+}
+.estrellas { color: var(--pizarra); font-weight: 500; }
+.estrellas span { color: var(--cartel); letter-spacing: .1em; }
+.bajada { font-size: 1.2rem; color: var(--pizarra); }
+.acciones { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
+
+/* El recorrido a pie (la pieza que distingue la portada) */
+.recorrido {
+  position: relative; background: var(--noche); color: var(--blanco);
+  border-radius: 18px; padding: 1.6rem 1.6rem 0; overflow: hidden;
+}
+.recorrido-titulo { font-size: 1rem; font-weight: 500; color: #c5cbe0; margin-bottom: 1.2rem; }
+.linea { list-style: none; margin: 0; padding: 0 0 1.4rem; position: relative; }
+.linea::before {
+  content: ""; position: absolute; left: .7rem; top: .7rem; bottom: 2.6rem; width: 6px; border-radius: 3px;
+  background: linear-gradient(var(--cartel) 0 55%, var(--ladrillo) 55% 100%);
+  transform-origin: top; animation: trazar 1.4s cubic-bezier(.6, 0, .2, 1) .2s both;
+}
+@keyframes trazar { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.parada { position: relative; padding: 0 0 1.3rem 2.8rem; display: grid; }
+.parada strong { font-size: 1.3rem; font-weight: 600; }
+.parada .detalle { color: #c5cbe0; font-size: .95rem; }
+.parada .tramo { font-size: .85rem; font-weight: 600; color: var(--cartel); }
+.parada-rio .tramo { color: #f08a72; }
+.punto {
+  position: absolute; left: 0; top: .2rem; width: 1.5rem; height: 1.5rem; border-radius: 50%;
+  background: var(--noche); border: 5px solid var(--cartel);
+}
+.parada-hotel .punto { background: var(--cartel); }
+.parada-rio .punto { border-color: var(--ladrillo); }
+.recorrido-foto { margin: 0 -1.6rem; }
+.recorrido-foto img { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; }
+
+/* Datos rápidos */
+.datos { background: var(--blanco); border-block: 1px solid var(--linea); }
+.datos ul {
+  max-width: var(--ancho); margin: 0 auto; padding: 1.4rem clamp(1rem, 4vw, 2.5rem); list-style: none;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem 2rem; color: var(--pizarra);
+}
+.datos strong { display: block; color: var(--noche); font-size: 1.1rem; }
+
+/* Secciones */
+.seccion { max-width: var(--ancho); margin: 0 auto; padding: clamp(3.5rem, 8vw, 6rem) clamp(1rem, 4vw, 2.5rem); }
+.seccion-cabeza { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: end; margin-bottom: 2.5rem; }
+.seccion-cabeza p { color: var(--pizarra); }
+
+/* Habitaciones */
+.tipos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+.tipo { background: var(--blanco); border: 1px solid var(--linea); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.tipo figure { margin: 0; }
+.tipo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.tipo-texto { position: relative; padding: 1.4rem 1.5rem 1.5rem; display: flex; flex-direction: column; flex: 1; }
+.tipo-texto p { color: var(--pizarra); }
+.tipo-link { margin-top: auto; font-weight: 600; text-underline-offset: 4px; }
+.insignia {
+  position: absolute; top: -1.6rem; right: 1.3rem;
+  min-width: 3.2rem; height: 3.2rem; padding: 0 .6rem; border-radius: 999px;
+  display: grid; place-items: center; font-weight: 700; font-size: 1.05rem;
+  border: 4px solid var(--blanco);
+}
+.insignia-m { background: var(--noche); color: var(--cartel); }
+.insignia-ms { background: var(--cartel); color: var(--noche); }
+.insignia-d { background: var(--ladrillo); color: var(--blanco); }
+.insignia-t { background: #2e7d5b; color: var(--blanco); }
+
+/* Desayuno */
+.desayuno { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.desayuno-foto { margin: 0; }
+.desayuno-foto img { border-radius: 14px; aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
+.carta { list-style: none; padding: 0; margin: 1.5rem 0 0; border-top: 2px solid var(--noche); }
+.carta li { padding: .65rem 0; border-bottom: 1px solid var(--linea); }
+
+/* Reseñas */
+.resenas { background: var(--noche); color: var(--blanco); text-align: center; padding: clamp(3rem, 7vw, 5rem) 1.5rem; }
+.resenas h2 { max-width: 22ch; margin-inline: auto; }
+.resenas p { margin-inline: auto; color: #c5cbe0; }
+
+/* Consulta */
+.consulta { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 5vw, 4rem); }
+.canales { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+.canales a { display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--linea); text-decoration: none; }
+.canales a span:first-child { color: var(--pizarra); }
+.canales a span:last-child { font-weight: 600; }
+.formulario { background: var(--blanco); border: 1px solid var(--linea); border-radius: 14px; padding: clamp(1.2rem, 3vw, 2rem); display: grid; gap: 1rem; }
+.formulario label { display: grid; gap: .35rem; font-weight: 500; }
+.formulario input:not([type=radio]):not([type=checkbox]), .formulario select, .formulario textarea {
+  width: 100%; padding: .7rem .8rem; border: 1px solid #b9c0cf; border-radius: 8px; background: var(--blanco);
+}
+.formulario label:has(> input[type=checkbox]) { display: flex; align-items: center; gap: .5rem; }
+.campo-par { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.opciones { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+.opciones legend { font-weight: 500; margin-bottom: .4rem; }
+.opciones label { display: flex; align-items: center; gap: .4rem; font-weight: 400; }
+.aviso { margin: 0; color: var(--pizarra); font-size: .95rem; min-height: 1.4em; }
+
+/* Cómo llegar */
+.llegar { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.direccion { font-size: 1.3rem; font-weight: 600; }
+.mapa { width: 100%; aspect-ratio: 4 / 3; border: 0; border-radius: 14px; background: var(--linea); }
+
+/* Pie */
+.pie { background: var(--noche); color: #c5cbe0; padding: 2.5rem clamp(1rem, 4vw, 2.5rem) 5rem; }
+.pie strong { color: var(--blanco); }
+.pie-fila { max-width: var(--ancho); margin: 0 auto 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; }
+.pie .creditos-fotos { max-width: var(--ancho); margin: 0 auto; }
+
+/* Celular */
+@media (max-width: 860px) {
+  .menu-boton { display: inline-block; background: var(--noche); color: var(--blanco); border: 0; border-radius: 999px; padding: .5rem 1rem; }
+  .menu {
+    position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--papel); border-bottom: 1px solid var(--linea); padding: .5rem 1rem 1rem; display: none;
+  }
+  .menu.abierto { display: flex; }
+  .menu a { padding: .8rem .2rem; border-bottom: 1px solid var(--linea); }
+  .menu .menu-accion { margin-top: .8rem; text-align: center; border: 0; }
+  .portada, .seccion-cabeza, .desayuno, .consulta, .llegar { grid-template-columns: 1fr; }
+  .datos ul { grid-template-columns: 1fr 1fr; }
+  .tipos { grid-template-columns: 1fr; }
+  .desayuno-foto img { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 480px) {
+  .campo-par { grid-template-columns: 1fr; }
+  .datos ul { grid-template-columns: 1fr; }
+  .acciones .boton { width: 100%; }
+}
